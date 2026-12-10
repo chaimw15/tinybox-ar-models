@@ -10,3 +10,5 @@ Life-size 3D models of the TinyBox Dojo and Bunkie for the "See it in your yard"
 The models are a close guide for visualising size and look, not construction drawings.
 
 To update a model: rebuild and export it in AI OS, replace the file here, push, and point the page (`AR_MODELS` in `Landing/LandingProduct.tsx`) at the new commit. jsDelivr caches files at a fixed commit permanently, so an old link never changes.
+
+`env/yard-sky.jpg` is the outdoor light map for the 3D preview on the page (pale sky, horizon, light ground), so the mirror siding reflects a horizon instead of reading as black. In the camera view, iPhone and Android light the model from the real yard.
