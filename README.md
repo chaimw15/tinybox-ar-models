@@ -11,6 +11,6 @@ The models are a close guide for visualising size and look, not construction dra
 
 To update a model: rebuild and export it in AI OS, replace the file here, push, and point the page (`AR_MODELS` in `Landing/LandingProduct.tsx`) at the new commit. jsDelivr caches files at a fixed commit permanently, so an old link never changes.
 
-`env/yard-sky.jpg` is the outdoor light map for the 3D preview on the page (pale sky, horizon, light ground), so the mirror siding reflects a horizon instead of reading as black. In the camera view, iPhone and Android light the model from the real yard.
+`env/immenstadter_horn_1k.hdr` (Poly Haven, CC0) lights the 3D preview and Android AR, so the mirror siding reflects spruce trees, meadow and sky. On iPhone, AR Quick Look always lights and reflects from the real surroundings and ignores this map. See `env/CREDITS.md`.
 
-`usdz/` holds the iPhone (AR Quick Look) versions, made with `tools/ar_export.py --usdz` and `tools/usdz_fix.py` (glass opacity, ARKit packaging). Their origin sits 1.2 m in front of the front wall, because Quick Look anchors a model by its origin at the spot the person aims at: this way the building appears beyond that spot with its doors facing them, instead of on top of them.
+`usdz/` holds the iPhone (AR Quick Look) versions, made with `tools/ar_export.py --usdz` and `tools/usdz_fix.py` (glass opacity, ARKit packaging). Their origin sits at the centre of the footprint, so Quick Look's two-finger twist turns the building on the spot (an origin out in front made it swing around and get lost). Quick Look places that centre where the person aims, so the page tells them to aim at where they want the middle of it.

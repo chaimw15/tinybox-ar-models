@@ -18,7 +18,7 @@ args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 src, out = args[0], args[1]
 preview = args[args.index("--preview") + 1] if "--preview" in args else None
 usdz = args[args.index("--usdz") + 1] if "--usdz" in args else None
-ql_gap = float(args[args.index("--ql-gap") + 1]) if "--ql-gap" in args else 1.2
+ql_gap = float(args[args.index("--ql-gap") + 1]) if "--ql-gap" in args else -1.0
 bpy.ops.wm.open_mainfile(filepath=src)
 
 # 1. lights out
@@ -155,7 +155,8 @@ print("GLB", out, os.path.getsize(out))
 # building appears beyond the aimed spot, doors facing the person.
 if usdz:
     front = lo.y + shift.y  # front wall (y min) after centring
-    dy = -front + ql_gap
+    # ql_gap < 0: keep the origin at the centre of the footprint, so two-finger twists turn it on the spot
+    dy = 0.0 if ql_gap < 0 else -front + ql_gap
     for o in bpy.data.objects:
         if o.parent is None:
             o.location.y += dy
@@ -167,7 +168,7 @@ if usdz:
     for o in bpy.data.objects:
         if o.parent is None:
             o.location.y -= dy
-    print("USDZ", usdz, os.path.getsize(usdz), "front wall at", round(ql_gap, 2), "m beyond origin")
+    print("USDZ", usdz, os.path.getsize(usdz), "origin centred" if ql_gap < 0 else "front wall %.2f m beyond origin" % ql_gap)
 
 # 5. optional quick preview (workbench, front-left three-quarter)
 if preview:
